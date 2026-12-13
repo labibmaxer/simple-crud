@@ -1,17 +1,45 @@
-const express = require("express");
+import express from "express";
+import cors from "cors";
+import { MongoClient, ServerApiVersion } from "mongodb";
+
 const app = express();
-const cors = require("cors");
+const port = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 // import { MongoClient } from 'mongodb';
-import { MongoClient, ServerApiVersion } from "mongodb";
-const port = process.env.PORT || 5000;
-const url = `mongodb+srv://simpleCurdUser:dQll855H3ZGC5Ql3@cluster0.renppiz.mongodb.net/?appName=Cluster0`;
-// simpleCurdUser
-// dQll855H3ZGC5Ql3
-// mongodb+srv://simpleCurdUser:dQll855H3ZGC5Ql3@cluster0.renppiz.mongodb.net/
 
+const url = `mongodb+srv://simple-crud:1mxMeO2bJU0WG80L@cluster0.renppiz.mongodb.net/?appName=Cluster0`;
+// simple-crud
+// 1mxMeO2bJU0WG80L
+// mongodb+srv://simple-crud:1mxMeO2bJU0WG80L@cluster0.renppiz.mongodb.net/
+const client = new MongoClient(url, {
+  serverApi:{
+    version: ServerApiVersion.v1,
+    strict: true,
+    deprecationErrors: true,
+  } 
+});
+const run = async () => {
+try{
+        await client.connect();
+
+              const database = client.db("simple-crud");
+              const usersCollection = database.collection("users");
+
+              app.get("/users", async (req, res) => {
+                const cursor = usersCollection.find();
+                const result = await cursor.toArray();
+                res.send(result);
+              });
+        await client.db("admin").command({ ping: 1 });
+}
+finally{
+           
+}
+
+}
+run().catch(console.dir);
 app.get("/", (req, res) => {
   res.send("crud server is serving");
 });
@@ -19,3 +47,5 @@ app.get("/", (req, res) => {
 app.listen(port, () => {
   console.log(`crud server is running on port ${port}`);
 });
+
+
