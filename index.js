@@ -41,6 +41,12 @@ try{
                const user = await usersCollection.findOne(query);
                res.send(user);
              });
+             
+            app.patch("/users/:id", async (req, res) => {
+              const id = req.params.id;
+            })
+
+
              app.post("/users", async (req, res) => {
                const newUser = req.body;
                console.log("new user", newUser);
